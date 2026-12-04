@@ -98,125 +98,122 @@ button:hover {
     font-size: 18px;
     padding: 15px 35px;
 }
+
+#musicBtn {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    z-index: 20;
+    background: #d63384;
+    padding: 12px 18px;
+}
 </style>
 </head>
 
 <body>
 
-<!-- WELCOME -->
-
 <div class="container" id="welcome">
-    <h1>Hey, Beautiful ❤️</h1>
-    <p>I made something special for you.</p>
-    <p>Take your time reading everything.</p>
+    <h1>Hello, Lablab ❤️</h1>
+    <p>I made a letter for u.</p>
+    <p>Take your time po to read everything.</p>
     <p>There's something I've been wanting to tell you... 💌</p>
     <button onclick="start()">Open My Heart 💗</button>
 </div>
 
-
-<!-- LETTERS -->
-
 <div class="container hidden" id="letters">
     <h1 id="letterTitle"></h1>
-
     <img id="letterImage" src="pic1.jpg" alt="Our memories">
-
     <p id="letterText"></p>
-
-    <button onclick="nextLetter()" id="nextBtn">
-        Next Letter ❤️
-    </button>
+    <button onclick="nextLetter()" id="nextBtn">Next Letter ❤️</button>
 </div>
-
-
-<!-- PROPOSAL -->
 
 <div class="container hidden" id="question">
     <h1>One Last Question... 💗</h1>
-
     <img src="pic4.jpg" alt="A special picture">
-
     <h2>Will you be my girlfriend? 🥺</h2>
-
     <p>
-        I don't want this to be just another story.
+        I don't want this to be just a story.
         I want us to make something beautiful together.
     </p>
-
     <button id="yesBtn" onclick="sayYes()">YES! ❤️</button>
     <button id="noBtn">NO 💔</button>
 </div>
 
-
-<!-- FINAL YES -->
-
 <div class="container hidden" id="final">
     <h1>YOU SAID YES!!! ❤️</h1>
-
     <img src="pic5.jpg" alt="Our picture">
-
-    <h2>My favorite girl! 🥹</h2>
-
+    <h2>My favorite and Pretty girl! 🥹</h2>
     <p>
-        Thank you for giving me this chance.
+        Thank you po for giving me this chance.
         I promise to love you, appreciate you,
-        understand you, and choose you every single day.
+        understand you, and choose you every single day lablabbb.
     </p>
-
-    <h1>I LOVE YOU SO MUCH! 💗</h1>
-    <p>Here's to our beginning. ♾️</p>
+    <h1>I LOVEE YOU SO MUCHH LABLAB! 💗</h1>
+    <p>WALANG HANGGAN NATO AH. ♾️</p>
 </div>
-
-
-<!-- MUSIC -->
 
 <audio id="music" loop>
     <source src="our-song.mp3" type="audio/mpeg">
 </audio>
 
+<button id="musicBtn" class="hidden" onclick="toggleMusic()">
+    🔊 Pause Music
+</button>
 
 <script>
 
-// LETTERS
-
 const letters = [
     {
-        title: "Letter 1: The Beginning 💌",
-        text: "I don't know where to start, but I just want you to know how happy I am that you came into my life. Every moment with you is something I treasure. You became someone so special to me.",
+        title: "The Beginning 💌",
+        text: "I don't know where to start, but i just want you to know how happy I am that you came into my life lablab. Every moment with you is something i treasure. You became someone so special to me. Its been 6months na tayong nag uusap kinikilala ang isat isa and im so happy na we still have relationship, i hope this won't be short time and its takes habang buhay.",
         image: "pic1.jpg"
     },
-
     {
-        title: "Letter 2: My Happiness 🌷",
-        text: "You make my ordinary days special. Your smile, your laugh, and even the little things you do make me fall for you even more. I hope you know how much you mean to me.",
+        title: "My Happiness 🌷",
+        text: "You make my ordinary days special. Your smile everytime na u send picture to me and i hope kahit random pics pa 'yan nyehehehe, also your laugh that i always want and favorite to hear. I hope you know how much you mean to me lablab. Your my happiness everyday everynight kahit namadalas tayong mag away ur still my happiness.",
         image: "pic2.jpg"
     },
-
     {
         title: "Letter 3: My Promise ❤️",
-        text: "I cannot promise that everything will always be perfect, but I promise to understand you, respect you, support you, and always make an effort for us. I want to be someone you can always count on.",
+        text: "I cannot promise that everything will always be perfect po, but i promise to understand you, respect you, support you, and always make an effort for us to feel you are loved by me. I lovee youu alwaysss my lablabbb and i alwayss choose youu forever and ever.",
         image: "pic3.jpg"
     }
 ];
 
 let current = 0;
 
-
-// START
-
 function start() {
     document.getElementById("welcome").classList.add("hidden");
     document.getElementById("letters").classList.remove("hidden");
 
-    document.getElementById("music").play().catch(() => {
-        console.log("Music playback needs interaction.");
+    const music = document.getElementById("music");
+
+    music.play().then(() => {
+        document.getElementById("musicBtn").classList.remove("hidden");
+        document.getElementById("musicBtn").innerText = "🔊 Pause Music";
+    }).catch(() => {
+        document.getElementById("musicBtn").classList.remove("hidden");
+        document.getElementById("musicBtn").innerText = "▶ Play Music";
     });
 
     showLetter();
 }
 
+function toggleMusic() {
+    const music = document.getElementById("music");
+    const button = document.getElementById("musicBtn");
 
-// SHOW LETTER
+    if (music.paused) {
+        music.play().then(() => {
+            button.innerText = "🔊 Pause Music";
+        }).catch(() => {
+            button.innerText = "▶ Play Music";
+        });
+    } else {
+        music.pause();
+        button.innerText = "▶ Play Music";
+    }
+}
 
 function showLetter() {
     document.getElementById("letterTitle").innerText =
@@ -234,9 +231,6 @@ function showLetter() {
         : "Next Letter ❤️";
 }
 
-
-// NEXT
-
 function nextLetter() {
     current++;
 
@@ -248,9 +242,6 @@ function nextLetter() {
     }
 }
 
-
-// RUNAWAY NO BUTTON
-
 const noBtn = document.getElementById("noBtn");
 
 function moveButton() {
@@ -258,11 +249,8 @@ function moveButton() {
     const maxY = window.innerHeight - noBtn.offsetHeight - 20;
 
     noBtn.style.position = "fixed";
-    noBtn.style.left =
-        Math.max(10, Math.random() * maxX) + "px";
-
-    noBtn.style.top =
-        Math.max(10, Math.random() * maxY) + "px";
+    noBtn.style.left = Math.max(10, Math.random() * maxX) + "px";
+    noBtn.style.top = Math.max(10, Math.random() * maxY) + "px";
 }
 
 noBtn.addEventListener("mouseenter", moveButton);
@@ -274,26 +262,18 @@ noBtn.addEventListener("touchstart", function(event) {
 
 noBtn.addEventListener("click", moveButton);
 
-
-// YES
-
 function sayYes() {
     document.getElementById("question").classList.add("hidden");
     document.getElementById("final").classList.remove("hidden");
 }
-
-
-// FLOATING HEARTS
 
 function createHeart() {
     const heart = document.createElement("div");
 
     heart.className = "heart";
     heart.innerHTML = "❤️";
-
     heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize =
-        (15 + Math.random() * 20) + "px";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
 
     document.body.appendChild(heart);
 
@@ -306,3 +286,4 @@ setInterval(createHeart, 500);
 
 </body>
 </html>
+
