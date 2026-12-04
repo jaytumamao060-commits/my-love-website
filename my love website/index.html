@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favorite Girl ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffd6e7, #fff0f5);
+    color: #a83262;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px 20px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 25px;
+    box-shadow: 0 8px 30px #d77a9b55;
+}
+
+h1 {
+    color: #d63384;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 18px;
+    margin: 15px 0;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    background: #e75480;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:hover {
+    background: #c93669;
+}
+
+.hidden {
+    display: none;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    animation: float 6s linear forwards;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+#noBtn {
+    background: #999;
+    position: relative;
+    transition: left 0.15s ease, top 0.15s ease;
+    z-index: 10;
+}
+
+#yesBtn {
+    background: #e75480;
+    font-size: 18px;
+    padding: 15px 35px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+
+<div class="container" id="welcome">
+    <h1>Hey, Beautiful ❤️</h1>
+    <p>I made something special for you.</p>
+    <p>Take your time reading everything.</p>
+    <p>There's something I've been wanting to tell you... 💌</p>
+    <button onclick="start()">Open My Heart 💗</button>
+</div>
+
+
+<!-- LETTERS -->
+
+<div class="container hidden" id="letters">
+    <h1 id="letterTitle"></h1>
+
+    <img id="letterImage" src="pic1.jpg" alt="Our memories">
+
+    <p id="letterText"></p>
+
+    <button onclick="nextLetter()" id="nextBtn">
+        Next Letter ❤️
+    </button>
+</div>
+
+
+<!-- PROPOSAL -->
+
+<div class="container hidden" id="question">
+    <h1>One Last Question... 💗</h1>
+
+    <img src="pic4.jpg" alt="A special picture">
+
+    <h2>Will you be my girlfriend? 🥺</h2>
+
+    <p>
+        I don't want this to be just another story.
+        I want us to make something beautiful together.
+    </p>
+
+    <button id="yesBtn" onclick="sayYes()">YES! ❤️</button>
+    <button id="noBtn">NO 💔</button>
+</div>
+
+
+<!-- FINAL YES -->
+
+<div class="container hidden" id="final">
+    <h1>YOU SAID YES!!! ❤️</h1>
+
+    <img src="pic5.jpg" alt="Our picture">
+
+    <h2>My favorite girl! 🥹</h2>
+
+    <p>
+        Thank you for giving me this chance.
+        I promise to love you, appreciate you,
+        understand you, and choose you every single day.
+    </p>
+
+    <h1>I LOVE YOU SO MUCH! 💗</h1>
+    <p>Here's to our beginning. ♾️</p>
+</div>
+
+
+<!-- MUSIC -->
+
+<audio id="music" loop>
+    <source src="our-song.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+// LETTERS
+
+const letters = [
+    {
+        title: "Letter 1: The Beginning 💌",
+        text: "I don't know where to start, but I just want you to know how happy I am that you came into my life. Every moment with you is something I treasure. You became someone so special to me.",
+        image: "pic1.jpg"
+    },
+
+    {
+        title: "Letter 2: My Happiness 🌷",
+        text: "You make my ordinary days special. Your smile, your laugh, and even the little things you do make me fall for you even more. I hope you know how much you mean to me.",
+        image: "pic2.jpg"
+    },
+
+    {
+        title: "Letter 3: My Promise ❤️",
+        text: "I cannot promise that everything will always be perfect, but I promise to understand you, respect you, support you, and always make an effort for us. I want to be someone you can always count on.",
+        image: "pic3.jpg"
+    }
+];
+
+let current = 0;
+
+
+// START
+
+function start() {
+    document.getElementById("welcome").classList.add("hidden");
+    document.getElementById("letters").classList.remove("hidden");
+
+    document.getElementById("music").play().catch(() => {
+        console.log("Music playback needs interaction.");
+    });
+
+    showLetter();
+}
+
+
+// SHOW LETTER
+
+function showLetter() {
+    document.getElementById("letterTitle").innerText =
+        letters[current].title;
+
+    document.getElementById("letterText").innerText =
+        letters[current].text;
+
+    document.getElementById("letterImage").src =
+        letters[current].image;
+
+    document.getElementById("nextBtn").innerText =
+        current === letters.length - 1
+        ? "One Last Thing... 💗"
+        : "Next Letter ❤️";
+}
+
+
+// NEXT
+
+function nextLetter() {
+    current++;
+
+    if (current < letters.length) {
+        showLetter();
+    } else {
+        document.getElementById("letters").classList.add("hidden");
+        document.getElementById("question").classList.remove("hidden");
+    }
+}
+
+
+// RUNAWAY NO BUTTON
+
+const noBtn = document.getElementById("noBtn");
+
+function moveButton() {
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left =
+        Math.max(10, Math.random() * maxX) + "px";
+
+    noBtn.style.top =
+        Math.max(10, Math.random() * maxY) + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveButton);
+
+noBtn.addEventListener("touchstart", function(event) {
+    event.preventDefault();
+    moveButton();
+});
+
+noBtn.addEventListener("click", moveButton);
+
+
+// YES
+
+function sayYes() {
+    document.getElementById("question").classList.add("hidden");
+    document.getElementById("final").classList.remove("hidden");
+}
+
+
+// FLOATING HEARTS
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 500);
+
+</script>
+
+</body>
+</html>
